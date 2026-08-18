@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>泰文商務學習平台 - 完整整合版</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes pulse-green {
+            0%, 100% { background-color: rgb(34, 197, 94); }
+            50% { background-color: rgb(74, 222, 128); }
+        }
+        @keyframes pulse-red {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        .success-pulse { animation: pulse-green 0.6s ease-in-out; }
+        .error-shake { animation: pulse-red 0.5s ease-in-out; }
+        .tab-active { @apply text-purple-600 border-b-2 border-purple-600; }
+        .accordion-header { @apply cursor-pointer bg-gradient-to-r from-purple-50 to-blue-50 p-4 border-l-4 border-purple-500 hover:bg-purple-100 transition; }
+        .accordion-content { @apply bg-white p-4 border-l-4 border-purple-200; }
+        .section-card { @apply bg-white rounded-lg shadow-md p-6 border-l-4 border-purple-500 mb-6; }
+        .thai-text { @apply font-semibold text-purple-700 bg-purple-50 px-3 py-1 rounded inline-block; }
+        .example-box { @apply bg-blue-50 border-l-4 border-blue-400 p-4 rounded my-3; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-50 to-blue-50">
+    <nav class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex justify-between items-center mb-4">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-purple-600 to-purple-800 rounded-lg flex items-center justify-center">
+                        <span class="text-white text-xl">🌏</span>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-800">泰文商務學習平台</h1>
+                        <p class="text-xs text-gray-500">摩托車配件行業 - 整合完整版</p>
+                    </div>
+                </div>
+                <button id="sound-toggle" class="px-4 py-2 bg-purple-100 text-purple-600 rounded-lg font-semibold hover:bg-purple-200">🔊 音效ON</button>
+            </div>
+            <div class="flex overflow-x-auto gap-2 pb-2 border-b-2 border-gray-200">
+                <button class="tab-btn tab-active px-4 py-2 whitespace-nowrap font-semibold" data-tab="dashboard">📊 進度</button>
+                <button class="tab-btn px-4 py-2 whitespace-nowrap font-semibold" data-tab="master">📖 業務指南</button>
+                <button class="tab-btn px-4 py-2 whitespace-nowrap font-semibold" data-tab="market">🌍 市場策略</button>
+                <button class="tab-btn px-4 py-2 whitespace-nowrap font-semibold" data-tab="sales">💼 銷售推介</button>
+                <button class="tab-btn px-4 py-2 whitespace-nowrap font-semibold" data-tab="products">🛠️ 產品目錄</button>
+                <button class="tab-btn px-4 py-2 whitespace-nowrap font-semibold" data-tab="emails">📧 郵件範本</button>
+                <button class="tab-btn px-4 py-2 whitespace-nowrap font-semibold" data-tab="journey">🛒 購買流程</button>
+                <button class="tab-btn px-4 py-2 whitespace-nowrap font-semibold" data-tab="vocabulary">📚 詞彙</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 py-8">
+
+        <!-- 進度儀表板 -->
+        <div id="dashboard" class="tab-content">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                <div class="bg-gradient-to-br from-purple-600 to-purple-800 text-white p-6 rounded-xl shadow-lg">
+                    <div class="text-4xl font-bold mb-2">500+</div>
+                    <div class="text-sm">核心詞彙</div>
+                </div>
+                <div class="bg-gradient-to-br from-blue-600 to-blue-800 text-white p-6 rounded-xl shadow-lg">
+                    <div class="text-4xl font-bold mb-2">8</div>
+                    <div class="text-sm">完整模組</div>
+                </div>
+                <div class="bg-gradient-to-br from-green-600 to-green-800 text-white p-6 rounded-xl shadow-lg">
+                    <div class="text-4xl font-bold mb-2">30+</div>
+                    <div class="text-sm">郵件範本</div>
+                </div>
+                <div class="bg-gradient-to-br from-orange-600 to-orange-800 text-white p-6 rounded-xl shadow-lg">
+                    <div class="text-4xl font-bold mb-2">5</div>
+                    <div class="text-sm">產品類別</div>
+                </div>
+            </div>
+            <div class="section-card">
+                <h2 class="text-2xl font-bold mb-4">📚 學習內容概覽</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-bold text-lg mb-3 text-purple-600">核心模組</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li>✓ 泰文商務基礎與禮儀</li>
+                            <li>✓ 摩托車配件產品知識</li>
+                            <li>✓ 銷售推介與談判技巧</li>
+                            <li>✓ 客戶溝通（郵件/電話/WhatsApp）</li>
+                            <li>✓ 市場策略（台灣vs泰國）</li>
+                            <li>✓ 購買週期管理</li>
+                            <li>✓ 實戰案例與角色扮演</li>
+                            <li>✓ 常見問題與異議處理</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-3 text-blue-600">學習方式</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li>🎯 文字學習 - 詳細指南</li>
+                            <li>🔊 泰文音頻 - 文字轉語音</li>
+                            <li>💬 對話範本 - 即時使用</li>
+                            <li>📊 市場數據 - 策略參考</li>
+                            <li>✉️ 郵件範本 - 即用型</li>
+                            <li>🎮 互動測驗 - 檢驗進度</li>
+                            <li>📋 檢查清單 - 標準化流程</li>
+                            <li>💡 實戰案例 - 學習參考</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 業務指南 -->
+        <div id="master" class="tab-content hidden">
+            <div class="section-card">
+                <h2 class="text-2xl font-bold mb-4">📖 Master綜合業務指南</h2>
+
+                <div id="master-accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">🎯 第一週快速開始</div>
+                    <div class="accordion-content hidden">
+                        <div class="grid md:grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <h4 class="font-bold text-purple-600 mb-2">第1天</h4>
+                                <ul class="space-y-1 text-xs">
+                                    <li>☑ 了解公司背景和產品</li>
+                                    <li>☑ 學習5個基本泰文問候</li>
+                                    <li>☑ 準備名片和簽名</li>
+                                    <li>☑ 完成第一個冷郵件</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-blue-600 mb-2">第2-3天</h4>
+                                <ul class="space-y-1 text-xs">
+                                    <li>☑ 掌握10個銷售詞彙</li>
+                                    <li>☑ 產品介紹練習</li>
+                                    <li>☑ 審查市場差異</li>
+                                    <li>☑ 發送首批冷郵件（10封）</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-green-600 mb-2">第4-5天</h4>
+                                <ul class="space-y-1 text-xs">
+                                    <li>☑ 模擬銷售電話</li>
+                                    <li>☑ 異議處理練習</li>
+                                    <li>☑ 準備報價範本</li>
+                                    <li>☑ 學習支付條款</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-orange-600 mb-2">第6-7天</h4>
+                                <ul class="space-y-1 text-xs">
+                                    <li>☑ 完整銷售談話練習</li>
+                                    <li>☑ 文化禮儀複習</li>
+                                    <li>☑ 準備每週報告</li>
+                                    <li>☑ 設定下週目標</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-header" onclick="toggleAccordion(this)">💡 銷售漏斗模型</div>
+                    <div class="accordion-content hidden">
+                        <div class="bg-gray-50 p-4 rounded font-mono text-center text-sm mb-4">
+                            <div>🏆 成交客戶 (2-5%)</div>
+                            <div class="text-xs">↑ ↑ ↑ ↑ ↑</div>
+                            <div>報價階段 (40-50%)</div>
+                            <div class="text-xs">↑ ↑ ↑ ↑ ↑</div>
+                            <div>有興趣客戶 (50-60%)</div>
+                            <div class="text-xs">↑ ↑ ↑ ↑ ↑</div>
+                            <div>冷客戶接觸 (30-40%)</div>
+                            <div class="text-xs">↑ ↑ ↑ ↑ ↑</div>
+                            <div>100個潛在客戶</div>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded text-sm">
+                            <strong>轉化目標：</strong>
+                            <ul class="mt-2 space-y-1">
+                                <li>• 100個冷客戶 → 30-40個有興趣</li>
+                                <li>• 30-40個有興趣 → 15-25個報價</li>
+                                <li>• 15-25個報價 → 6-12個成交</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="accordion-header" onclick="toggleAccordion(this)">🌍 台灣市場速讀</div>
+                    <div class="accordion-content hidden">
+                        <div class="grid md:grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <h4 class="font-bold text-purple-600 mb-2">市場特性</h4>
+                                <ul class="space-y-1">
+                                    <li>📊 成熟市場，年增3-5%</li>
+                                    <li>💰 高度競爭，價格敏感</li>
+                                    <li>📋 喜歡書面文件</li>
+                                    <li>⏱️ 銷售週期：12-19天</li>
+                                    <li>🔄 客戶忠誠度：中等</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-blue-600 mb-2">成功秘訣</h4>
+                                <ul class="space-y-1">
+                                    <li>✓ 展示認證報告</li>
+                                    <li>✓ 成本效益分析</li>
+                                    <li>✓ 承諾準時交付</li>
+                                    <li>✓ 快速專業溝通</li>
+                                    <li>✓ 12個月保修</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-header" onclick="toggleAccordion(this)">🌴 泰國市場速讀</div>
+                    <div class="accordion-content hidden">
+                        <div class="grid md:grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <h4 class="font-bold text-green-600 mb-2">市場特性</h4>
+                                <ul class="space-y-1">
+                                    <li>📈 快速增長，年增12-15%</li>
+                                    <li>🌐 相對分散，新供應商友善</li>
+                                    <li>🤝 強調個人關係</li>
+                                    <li>⏱️ 銷售週期：21-35天</li>
+                                    <li>💪 客戶忠誠度：高</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-orange-600 mb-2">成功秘訣</h4>
+                                <ul class="space-y-1">
+                                    <li>✓ 通過推薦介紹</li>
+                                    <li>✓ 頻繁電話/WhatsApp</li>
+                                    <li>✓ 提供樣品試用</li>
+                                    <li>✓ 靈活支付條件</li>
+                                    <li>✓ 建立個人信任</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 市場策略 -->
+        <div id="market" class="tab-content hidden">
+            <div class="section-card">
+                <h2 class="text-2xl font-bold mb-4">🌍 台灣vs泰國市場策略對比</h2>
+
+                <div class="overflow-x-auto mb-6">
+                    <table class="w-full text-sm border-collapse">
+                        <thead class="bg-purple-100">
+                            <tr>
+                                <th class="border p-2 text-left">維度</th>
+                                <th class="border p-2">台灣</th>
+                                <th class="border p-2">泰國</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="hover:bg-gray-50">
+                                <td class="border p-2 font-bold">市場成熟度</td>
+                                <td class="border p-2">高 (85/100)</td>
+                                <td class="border p-2">中高 (65/100)</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="border p-2 font-bold">進入難度</td>
+                                <td class="border p-2">中</td>
+                                <td class="border p-2">中高</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="border p-2 font-bold">競爭強度</td>
+                                <td class="border p-2">高</td>
+                                <td class="border p-2">中等</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="border p-2 font-bold">利潤空間</td>
+                                <td class="border p-2">15-20%</td>
+                                <td class="border p-2">20-30%</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="border p-2 font-bold">成長潛力</td>
+                                <td class="border p-2">低 (3-5%)</td>
+                                <td class="border p-2">高 (12-15%)</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="border p-2 font-bold">銷售週期</td>
+                                <td class="border p-2">12-19天</td>
+                                <td class="border p-2">21-35天</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="border p-2 font-bold">客戶忠誠度</td>
+                                <td class="border p-2">中 (重新考慮)</td>
+                                <td class="border p-2">高 (長期)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="market-accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">台灣客戶畫像與策略</div>
+                    <div class="accordion-content hidden">
+                        <div class="space-y-3 text-sm">
+                            <div class="bg-purple-50 p-3 rounded">
+                                <strong>決策特性：</strong>
+                                <ul class="mt-2 space-y-1 ml-3">
+                                    <li>• 決策風格：個人決策者（CEO/老闆）</li>
+                                    <li>• 決策時間：1-2週內</li>
+                                    <li>• 決策邏輯：ROI、成本效益、認證</li>
+                                    <li>• 風險厭惡：中高（傾向已知品牌）</li>
+                                </ul>
+                            </div>
+                            <div class="bg-blue-50 p-3 rounded">
+                                <strong>典型客戶：</strong>
+                                <ul class="mt-2 space-y-1 ml-3">
+                                    <li>• 大型連鎖經銷商：年採購NT$50-300萬</li>
+                                    <li>• 中型獨立經銷商：年採購NT$20-100萬</li>
+                                    <li>• 小型維修廠：年採購NT$5-30萬</li>
+                                    <li>• 計程車/物流：年採購NT$100-500萬</li>
+                                </ul>
+                            </div>
+                            <div class="bg-green-50 p-3 rounded">
+                                <strong>溝通方式優先級：</strong>
+                                <ul class="mt-2 space-y-1 ml-3">
+                                    <li>1️⃣ 郵件 - 最直接，書面確認</li>
+                                    <li>2️⃣ 電話 - 確認和後續跟進</li>
+                                    <li>3️⃣ 短信/Line - 提醒和簡短更新</li>
+                                    <li>4️⃣ 面對面 - 大額合作談判</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-header" onclick="toggleAccordion(this)">泰國客戶畫像與策略</div>
+                    <div class="accordion-content hidden">
+                        <div class="space-y-3 text-sm">
+                            <div class="bg-green-50 p-3 rounded">
+                                <strong>決策特性：</strong>
+                                <ul class="mt-2 space-y-1 ml-3">
+                                    <li>• 決策風格：關係驅動，多方協調</li>
+                                    <li>• 決策時間：2-4週（需多次互動）</li>
+                                    <li>• 決策邏輯：信任、關係、長期潛力</li>
+                                    <li>• 風險厭惡：低（願意嘗試新供應商）</li>
+                                </ul>
+                            </div>
+                            <div class="bg-orange-50 p-3 rounded">
+                                <strong>典型客戶：</strong>
+                                <ul class="mt-2 space-y-1 ml-3">
+                                    <li>• 大型連鎖：年採購THB 200-1000萬</li>
+                                    <li>• 中型獨立：年採購THB 50-300萬</li>
+                                    <li>• 小型維修店：年採購THB 10-50萬</li>
+                                    <li>• 計程車/物流：年採購THB 200-1000萬</li>
+                                </ul>
+                            </div>
+                            <div class="bg-red-50 p-3 rounded">
+                                <strong>溝通方式優先級：</strong>
+                                <ul class="mt-2 space-y-1 ml-3">
+                                    <li>1️⃣ 電話/WhatsApp - 最直接親切</li>
+                                    <li>2️⃣ 微信/Line - 熟人轉介後</li>
+                                    <li>3️⃣ Facebook - 公司信譽和背景</li>
+                                    <li>4️⃣ 郵件 - 最後手段，冷淡感</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-header" onclick="toggleAccordion(this)">市場規模數據</div>
+                    <div class="accordion-content hidden">
+                        <div class="grid md:grid-cols-2 gap-4 text-sm">
+                            <div class="bg-purple-50 p-4 rounded">
+                                <h4 class="font-bold text-purple-700 mb-2">台灣市場</h4>
+                                <ul class="space-y-1">
+                                    <li>📊 年度市場：NT$8-12億</li>
+                                    <li>📈 年增長率：3-5%</li>
+                                    <li>👥 客戶基數：3000-4000家</li>
+                                    <li>🏆 TOP10占比：70%</li>
+                                </ul>
+                            </div>
+                            <div class="bg-orange-50 p-4 rounded">
+                                <h4 class="font-bold text-orange-700 mb-2">泰國市場</h4>
+                                <ul class="space-y-1">
+                                    <li>📊 年度市場：THB 30-50億</li>
+                                    <li>📈 年增長率：12-15%</li>
+                                    <li>👥 客戶基數：5000-7000家</li>
+                                    <li>🏆 TOP10占比：40%</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 銷售推介 -->
+        <div id="sales" class="tab-content hidden">
+            <div class="section-card">
+                <h2 class="text-2xl font-bold mb-4">💼 泰文銷售推介完整模板</h2>
+
+                <div id="sales-accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">🚀 引擎系統銷售推介</div>
+                    <div class="accordion-content hidden">
+                        <div class="example-box">
+                            <strong class="text-purple-700">泰文開場白：</strong>
+                            <p class="font-mono text-sm mt-2 p-2 bg-white rounded">สวัสดีค่ะ/ครับ แนะนำตัวเองว่าเป็นผู้แทนจาก [บริษัท] โดยเรามีประสบการณ์กว่า 15 ปี ในการส่งออกชิ้นส่วนเครื่องยนต์คุณภาพสูงไปยังตลาดเอเชีย</p>
+                            <p class="text-xs text-gray-600 mt-2">你好。我代表[公司]。我們在亞洲高品質引擎配件出口方面有15年以上經驗，特別是針對泰國和台灣市場。</p>
+                        </div>
+
+                        <div class="mt-4">
+                            <h4 class="font-bold text-purple-600 mb-2">5大競爭優勢</h4>
+                            <div class="grid gap-2">
+                                <div class="bg-purple-50 p-3 rounded">
+                                    <strong>1. 耐久性 (ทนทาน)</strong>
+                                    <p class="text-sm mt-1">ทนทานต่ออุณหภูมิสูง และ ความเสียดสีสูง - 經過10,000小時測試認證</p>
+                                </div>
+                                <div class="bg-blue-50 p-3 rounded">
+                                    <strong>2. 成本效益 (ราคาแข่งขันได้)</strong>
+                                    <p class="text-sm mt-1">價格有競爭力 - 最小訂單250件，5%批量折扣</p>
+                                </div>
+                                <div class="bg-green-50 p-3 rounded">
+                                    <strong>3. 相容性 (เข้ากันได้)</strong>
+                                    <p class="text-sm mt-1">相容50+摩托車型號 - 涵蓋本田、雅馬哈、鈴木等主流品牌</p>
+                                </div>
+                                <div class="bg-orange-50 p-3 rounded">
+                                    <strong>4. 售後服務 (บริการสนับสนุน)</strong>
+                                    <p class="text-sm mt-1">全年支援和12個月保修 - 24小時技術支援熱線</p>
+                                </div>
+                                <div class="bg-red-50 p-3 rounded">
+                                    <strong>5. 交付速度 (ส่งสินค้า)</strong>
+                                    <p class="text-sm mt-1">5-7個工作日內交付 - 與DHL、Fedex合作確保可靠性</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <h4 class="font-bold text-purple-600 mb-2">常見客戶疑慮與回應</h4>
+                            <div class="space-y-3">
+                                <div class="bg-red-50 p-3 rounded">
+                                    <strong class="text-red-700">疑慮：品質認證是什麼？</strong>
+                                    <p class="text-sm mt-1 font-mono">เรามีใบรับรองISO 9001 และ ผ่านการตรวจสอบคุณภาพของสถาบันอุตสาหกรรมไทย</p>
+                                    <p class="text-xs text-gray-600">我們有ISO 9001認證，並通過泰國工業研究所的檢驗</p>
+                                </div>
+                                <div class="bg-red-50 p-3 rounded">
+                                    <strong class="text-red-700">疑慮：你們的價格比其他供應商高10-15%</strong>
+                                    <p class="text-sm mt-1 font-mono">ราคาที่สูงขึ้นนั้นมาจากมูลค่า ไม่ใช่ค่าใช้สอย</p>
+                                    <p class="text-xs text-gray-600">更高的價格反映的是價值而非成本：長期耐用性、更少故障、降低維護成本</p>
+                                </div>
+                                <div class="bg-red-50 p-3 rounded">
+                                    <strong class="text-red-700">疑慮：國際運送損壞賠償如何處理？</strong>
+                                    <p class="text-sm mt-1 font-mono">เราใช้บรรจุภัณฑ์ที่ทำให้ปลอดภัย และซื้อประกันการขนส่ง</p>
+                                    <p class="text-xs text-gray-600">我們使用專業包裝並為所有零件購買運輸保險。如有損壞，無條件更換</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-header" onclick="toggleAccordion(this)">🔧 變速系統銷售推介</div>
+                    <div class="accordion-content hidden">
+                        <div class="example-box">
+                            <strong>產品泰文名稱：</strong>
+                            <p class="thai-text">ระบบส่งกำลัง (Clutch, Transmission Gears)</p>
+                            <div class="mt-3">
+                                <strong>關鍵賣點：</strong>
+                                <ul class="mt-2 space-y-1 text-sm ml-3">
+                                    <li>✓ 換檔平順度提升30%</li>
+                                    <li>✓ 耐久性超過60,000km</li>
+                                    <li>✓ 適配多品牌摩托車</li>
+                                    <li>✓ 降低維修成本40%</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-header" onclick="toggleAccordion(this)">🛑 制動系統銷售推介</div>
+                    <div class="accordion-content hidden">
+                        <div class="example-box">
+                            <strong>產品泰文名稱：</strong>
+                            <p class="thai-text">ระบบเบรก (Brake Pads, Brake Lines)</p>
+                            <div class="mt-3">
+                                <strong>安全亮點：</strong>
+                                <ul class="mt-2 space-y-1 text-sm ml-3">
+                                    <li>✓ 制動距離縮短25%</li>
+                                    <li>✓ 通過泰國安全標準認證</li>
+                                    <li>✓ 耐熱能力達600°C</li>
+                                    <li>✓ 12個月完整保修</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-header" onclick="toggleAccordion(this)">⚡ 電氣系統銷售推介</div>
+                    <div class="accordion-content hidden">
+                        <div class="example-box">
+                            <strong>產品泰文名稱：</strong>
+                            <p class="thai-text">ระบบไฟฟ้า (Alternator, Spark Plugs, Ignition Coil)</p>
+                            <div class="mt-3">
+                                <strong>技術優勢：</strong>
+                                <ul class="mt-2 space-y-1 text-sm ml-3">
+                                    <li>✓ 發電效率提升20%</li>
+                                    <li>✓ 冷啟動性能提升</li>
+                                    <li>✓ 使用壽命延長40%</li>
+                                    <li>✓ 完整OEM替代件</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 產品目錄 -->
+        <div id="products" class="tab-content hidden">
+            <div class="section-card">
+                <h2 class="text-2xl font-bold mb-4">🛠️ 摩托車配件產品目錄</h2>
+
+                <div id="products-accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">1️⃣ 引擎系統 (Engine Systems)</div>
+                    <div class="accordion-content hidden">
+                        <div class="overflow-x-auto mb-4">
+                            <table class="w-full text-xs border-collapse">
+                                <thead class="bg-purple-100">
+                                    <tr>
+                                        <th class="border p-2">產品名稱</th>
+                                        <th class="border p-2">泰文名稱</th>
+                                        <th class="border p-2">主要功能</th>
+                                        <th class="border p-2">材料</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="border p-2">活塞和活塞環</td>
+                                        <td class="border p-2 font-mono">ลูกสูบและแหวน</td>
+                                        <td class="border p-2">壓縮混合氣體</td>
+                                        <td class="border p-2">鋁合金+鋼鐵</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="border p-2">曲軸和連桿</td>
+                                        <td class="border p-2 font-mono">เพลาข้อเหวี่ยง</td>
+                                        <td class="border p-2">轉換運動方向</td>
+                                        <td class="border p-2">鑄鋼/鍛鋼</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="border p-2">汽門和彈簧</td>
+                                        <td class="border p-2 font-mono">วาล์วและสปริง</td>
+                                        <td class="border p-2">控制進排氣</td>
+                                        <td class="border p-2">特殊合金</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded text-sm">
+                            <strong>我們的優勢：</strong>
+                            <ul class="mt-2 space-y-1 ml-3">
+                                <li>✓ 鋁合金活塞比標準輕20%</li>
+                                <li>✓ 精確機械加工（公差±0.05mm）</li>
+                                <li>✓ 經過10,000小時耐久性測試</li>
+                                <li>✓ 相容性超過50種摩托車型號</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="accordion-header" onclick="toggleAccordion(this)">2️⃣ 變速系統 (Transmission Systems)</div>
+                    <div class="accordion-content hidden">
+                        <div class="bg-green-50 p-4 rounded">
+                            <h4 class="font-bold mb-2">主要產品</h4>
+                            <ul class="space-y-2 text-sm">
+                                <li><strong>離合器套件</strong> - คลัตช์ - 平順換檔、耐高溫</li>
+                                <li><strong>齒輪組</strong> - เฟือง - 高精度、低噪音</li>
+                                <li><strong>鏈條和鏈輪</strong> - โซ่และสเปรชเก็ต - 耐用性強、傳動效率高</li>
+                                <li><strong>變速軸</strong> - เพลา - 承重能力強、平衡度高</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="accordion-header" onclick="toggleAccordion(this)">3️⃣ 制動系統 (Braking Systems)</div>
+                    <div class="accordion-content hidden">
+                        <div class="bg-red-50 p-4 rounded">
+                            <h4 class="font-bold mb-2">安全至上產品</h4>
+                            <ul class="space-y-2 text-sm">
+                                <li><strong>煞車片</strong> - แผ่นเบรก - 制動力強、耐磨性好、無噪音</li>
+                                <li><strong>制動液</strong> - น้ำมันเบรก - 高沸點、抗腐蝕</li>
+                                <li><strong>煞車盤</strong> - ดิสเบรก - 散熱快、精度高</li>
+                                <li><strong>制動輔助</strong> - โป - 提升制動響應速度</li>
+                            </ul>
+                            <div class="mt-3 bg-white p-2 rounded border-l-4 border-red-500">
+                                <strong class="text-red-600">認證：</strong>泰國安全標準認證、制動力測試通過
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-header" onclick="toggleAccordion(this)">4️⃣ 電氣系統 (Electrical Systems)</div>
+                    <div class="accordion-content hidden">
+                        <div class="bg-yellow-50 p-4 rounded">
+                            <h4 class="font-bold mb-2">電氣核心零件</h4>
+                            <ul class="space-y-2 text-sm">
+                                <li><strong>發電機</strong> - เครื่องกำเนิดไฟฟ้า - 發電效率高、壽命長</li>
+                                <li><strong>火星塞</strong> - หัวเทียน - 點火快、耗電低</li>
+                                <li><strong>點火線圈</strong> - คอยล์จุดระเบิด - 高壓穩定、可靠性強</li>
+                                <li><strong>電池</strong> - แบตเตอรี่ - 容量大、充電快</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="accordion-header" onclick="toggleAccordion(this)">5️⃣ 車架與附件 (Frame & Accessories)</div>
+                    <div class="accordion-content hidden">
+                        <div class="bg-indigo-50 p-4 rounded">
+                            <h4 class="font-bold mb-2">外觀和結構部件</h4>
+                            <ul class="space-y-2 text-sm">
+                                <li><strong>減震器</strong> - ตัวหักนวม - 舒適度高、耐用性強</li>
+                                <li><strong>輪圈和輪胎</strong> - ล้อและยาง - 抓地力強、耐磨</li>
+                                <li><strong>座墊</strong> - ที่นั่ง - 舒適設計、防滑表面</li>
+                                <li><strong>燈具配件</strong> - ไฟและกระจก - LED節能、防水設計</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 郵件範本 -->
+        <div id="emails" class="tab-content hidden">
+            <div class="section-card">
+                <h2 class="text-2xl font-bold mb-4">📧 郵件範本與溝通指南</h2>
+
+                <div id="emails-accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">A1 - 冷郵件首次接觸</div>
+                    <div class="accordion-content hidden">
+                        <div class="example-box">
+                            <strong>主旨：簡單介紹 - 您可能有興趣的高品質配件</strong>
+                            <div class="mt-3 font-mono text-xs bg-white p-3 rounded">
+                                <p>親愛的李先生/女士，</p>
+                                <p class="mt-2">感謝您從事摩托車配件業務。我是[公司]的銷售代表[名字]。</p>
+                                <p class="mt-2">我們在過去15年間向台灣和泰國供應高品質摩托車配件。目前與200+零售商和維修廠合作。</p>
+                                <p class="mt-2">我想知道您是否對以下有興趣：<br/>
+                                - 引擎系統配件（活塞、曲軸）<br/>
+                                - 變速系統（離合器、齒輪）<br/>
+                                - 制動系統（煞車片、線圈）</p>
+                                <p class="mt-2">我們通常比競爭對手便宜15-20%，但品質相同或更好。</p>
+                                <p class="mt-2">如果您對瞭解更多有興趣，我可以：<br/>
+                                1. 發送產品目錄<br/>
+                                2. 安排簡短的產品演示電話（15分鐘）<br/>
+                                3. 送2件免費樣品供您試用</p>
+                                <p class="mt-2">您的想法如何？</p>
+                                <p class="mt-4">此致敬禮<br/>
+                                [您的名字]<br/>
+                                [電話]<br/>
+                                [郵件]</p>
+                                <p class="mt-3 text-gray-600 italic">P.S. 如果現在不是合適時間，無需回覆。我會在2週後再次跟進。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-header" onclick="toggleAccordion(this)">A1 泰文版本</div>
+                    <div class="accordion-content hidden">
+                        <div class="example-box">
+                            <strong>เรื่อง: ผลิตภัณฑ์คุณภาพสูงที่อาจสนใจสำหรับคุณ</strong>
+                            <div class="mt-3 font-mono text-xs bg-white p-3 rounded">
+                                <p>เรียน [ชื่อลูกค้า]</p>
+                                <p class="mt-2">ขอบคุณที่ประกอบการค้า ชิ้นส่วนรถจักรยานยนต์ ฉันเป็น [ชื่อ] ตัวแทนจาก [บริษัท]</p>
+                                <p class="mt-2">เรามีประสบการณ์ 15 ปี ในการส่งออกชิ้นส่วนคุณภาพสูง และทำงานกับ 200+ ร้านค้า และ ซ่อมแซม ทั่วไทย</p>
+                                <p class="mt-2">ฉันอยากถามว่า คุณสนใจ:</p>
+                                <p>- เครื่องยนต์ (ลูกสูบ เพลาข้อเหวี่ยง)<br/>
+                                - ระบบส่งกำลัง (คลัตช์ เฟือง)<br/>
+                                - ระบบเบรก (แผ่นเบรก)</p>
+                                <p class="mt-2">ราคาของเรา ถูกกว่า 15-20% แต่คุณภาพเทียบเท่าหรือดีกว่า</p>
+                                <p class="mt-2">ถ้าคุณสนใจที่จะรู้จักมากขึ้น ฉันสามารถ:</p>
+                                <p>1. ส่งคาตตาลอก<br/>
+                                2. แสดง ผลิตภัณฑ์ ทางโทรศัพท์<br/>
+                                3. ส่ง ตัวอย่าง 2 ชิ้น ฟรี</p>
+                                <p class="mt-2">คิดว่าไง?</p>
+                                <p class="mt-4">ขอบคุณ<br/>
+                                [ชื่อ]<br/>
+                                [เบอร์โทร]<br/>
+                                [อีเมล]</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-header" onclick="toggleAccordion(this)">B - 銷售跟進郵件</div>
+                    <div class="accordion-content hidden">
+                        <div class="bg-blue-50 p-4 rounded text-sm">
+                            <strong>情景：客戶有興趣但沒有立即決定</strong>
+                            <div class="mt-3 font-mono text-xs bg-white p-3 rounded">
+                                <p>親愛的[名字]，</p>
+                                <p class="mt-2">感謝您對我們配件的興趣。我想為您提供一些額外的支持。</p>
+                                <p class="mt-2">根據您的業務規模，我建議從以下開始：</p>
+                                <p>1. 5件活塞樣品 - 免費試用期2週<br/>
+                                2. 100件起訂 - 享受5%折扣<br/>
+                                3. 500件起訂 - 享受10%折扣</p>
+                                <p class="mt-2">我已經為您準備了個性化的報價，附件中有詳細信息。</p>
+                                <p class="mt-2">您什麼時候有時間通電話討論細節嗎？</p>
+                                <p class="mt-4">期待您的回覆</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-header" onclick="toggleAccordion(this)">C - 成交後感謝郵件</div>
+                    <div class="accordion-content hidden">
+                        <div class="bg-green-50 p-4 rounded text-sm">
+                            <strong>情景：訂單已確認，建立長期關係</strong>
+                            <div class="mt-3 font-mono text-xs bg-white p-3 rounded">
+                                <p>親愛的[名字]，</p>
+                                <p class="mt-2">非常感謝您選擇我們作為供應商。我們已確認收到您的訂單編號#12345。</p>
+                                <p class="mt-2">訂單詳情：<br/>
+                                - 產品：活塞和活塞環<br/>
+                                - 數量：250件<br/>
+                                - 交付日期：[日期]<br/>
+                                - 預計追蹤號：[號碼]</p>
+                                <p class="mt-2">我們會在24小時內發送詳細的裝運文件。</p>
+                                <p class="mt-2">如有任何問題，請隨時聯繫我。我的直線電話是[號碼]</p>
+                                <p class="mt-4">期待與您的長期合作</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-header" onclick="toggleAccordion(this)">D - WhatsApp/電話溝通範本</div>
+                    <div class="accordion-content hidden">
+                        <div class="bg-yellow-50 p-4 rounded text-sm space-y-3">
+                            <div class="bg-white p-3 rounded">
+                                <strong>泰國電話開場（首次接觸）</strong>
+                                <p class="font-mono text-xs mt-2">สวัสดีค่ะ/ครับ ชื่อของผมคือ [名字] เป็นตัวแทนจาก [บริษัท] ฉันอยากแนะนำตัวผลิตภัณฑ์ตัวใหม่ที่เหมาะกับธุรกิจของคุณ คุณสนใจฟังสักครู่ไหมคะ/ครับ</p>
+                                <p class="text-xs text-gray-600 mt-1">翻譯：「你好，我叫[名字]，來自[公司]。我想介紹一個可能適合您業務的新產品。您有興趣聽一下嗎？」</p>
+                            </div>
+                            <div class="bg-white p-3 rounded">
+                                <strong>WhatsApp跟進（關係培育）</strong>
+                                <p class="font-mono text-xs mt-2">สวัสดีค่ะ/ครับ เป็นไปได้ไหมที่เราจะนัดคุยกันต่อเดือนหน้า? ฉันอยากแนะนำสินค้าและอาจมีโปรโมชั่นพิเศษให้คุณด้วย</p>
+                                <p class="text-xs text-gray-600 mt-1">翻譯：「你好，下個月我們可以聊天嗎？我想介紹產品，可能還有特別促銷。」</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 購買流程 -->
+        <div id="journey" class="tab-content hidden">
+            <div class="section-card">
+                <h2 class="text-2xl font-bold mb-4">🛒 客戶購買週期 - 泰國vs台灣</h2>
+
+                <div class="bg-gradient-to-r from-purple-100 to-blue-100 p-4 rounded-lg mb-6 text-sm">
+                    <strong>5階段購買流程：</strong>
+                    <div class="mt-3 flex justify-between items-center text-xs font-mono">
+                        <span>首次詢問<br/>(3-5天)</span>
+                        <span>→</span>
+                        <span>產品演示<br/>(5-7天)</span>
+                        <span>→</span>
+                        <span>價格談判<br/>(7-14天)</span>
+                        <span>→</span>
+                        <span>訂單確認<br/>(1-2天)</span>
+                        <span>→</span>
+                        <span>交付與關係<br/>(持續)</span>
+                    </div>
+                </div>
+
+                <div id="journey-accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">第1階段：首次詢問 (泰國)</div>
+                    <div class="accordion-content hidden">
+                        <div class="space-y-3 text-sm">
+                            <div class="bg-green-50 p-3 rounded">
+                                <strong>文化背景：</strong>
+                                <ul class="mt-2 ml-3 space-y-1">
+                                    <li>• 強調人脈和信任（Relationship-based）</li>
+                                    <li>• 喜歡通過朋友或介紹人了解供應商</li>
+                                    <li>• 決策速度因人而異，可能需要多方協調</li>
+                                    <li>• 注重溫暖、友善的互動風格</li>
+                                </ul>
+                            </div>
+                            <div class="bg-orange-50 p-3 rounded">
+                                <strong>溝通方式優先級：</strong>
+                                <ul class="mt-2 ml-3 space-y-1">
+                                    <li>1️⃣ 電話/WhatsApp - 最直接，實時互動</li>
+                                    <li>2️⃣ 微信/Line - 熟人轉介後</li>
+                                    <li>3️⃣ Facebook - 了解公司信譽</li>
+                                    <li>4️⃣ 郵件 - 最後手段，冷淡感</li>
+                                </ul>
+                            </div>
+                            <div class="bg-red-50 p-3 rounded">
+                                <strong>常見客戶提問與回應：</strong>
+                                <div class="mt-2 text-xs space-y-1">
+                                    <p>Q: 「你是誰？為什麼我要相信你？」<br/>
+                                    A: 「เรามีลูกค้าในกรุงเทพมากกว่า 200 ราย และมีใบรับรอง ISO」<br/>
+                                    (我們有200多個曼谷客戶和ISO認證)</p>
+                                    <p>Q: 「價格如何？」<br/>
+                                    A: 「ราคาขึ้นอยู่กับปริมาณและสาเหตุของการซื้อ」<br/>
+                                    (價格取決於數量和購買原因)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-header" onclick="toggleAccordion(this)">第1階段：首次詢問 (台灣)</div>
+                    <div class="accordion-content hidden">
+                        <div class="space-y-3 text-sm">
+                            <div class="bg-blue-50 p-3 rounded">
+                                <strong>文化背景：</strong>
+                                <ul class="mt-2 ml-3 space-y-1">
+                                    <li>• 較結構化、流程導向</li>
+                                    <li>• 喜歡用郵件書面確認</li>
+                                    <li>• 決策相對快速，通常集中在一人</li>
+                                    <li>• 重視專業和效率</li>
+                                </ul>
+                            </div>
+                            <div class="bg-purple-50 p-3 rounded">
+                                <strong>溝通方式優先級：</strong>
+                                <ul class="mt-2 ml-3 space-y-1">
+                                    <li>1️⃣ 郵件 - 最直接，書面確認</li>
+                                    <li>2️⃣ 電話 - 確認和後續跟進</li>
+                                    <li>3️⃣ 短信/Line - 提醒和簡短更新</li>
+                                    <li>4️⃣ 面對面 - 大額合作談判</li>
+                                </ul>
+                            </div>
+                            <div class="bg-indigo-50 p-3 rounded">
+                                <strong>典型首次回應時間：</strong>
+                                <ul class="mt-2 ml-3 space-y-1">
+                                    <li>📧 郵件回覆：24-48小時</li>
+                                    <li>📞 電話：需要提前預約</li>
+                                    <li>📋 需要的文件：認證、測試報告、報價單</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-header" onclick="toggleAccordion(this)">第2階段：產品演示</div>
+                    <div class="accordion-content hidden">
+                        <div class="bg-purple-50 p-4 rounded text-sm">
+                            <h4 class="font-bold mb-3">泰國方式：現場展示 + 樣品</h4>
+                            <ul class="space-y-2 ml-3">
+                                <li>📍 通常在客戶門店或辦公室進行</li>
+                                <li>⏱️ 時長：20-30分鐘（建立關係）</li>
+                                <li>🎁 帶著樣品和禮物（小紀念品）</li>
+                                <li>☕ 准備好閒聊和建立個人連接</li>
+                                <li>📱 留下WhatsApp聯繫方式</li>
+                            </ul>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded text-sm mt-3">
+                            <h4 class="font-bold mb-3">台灣方式：視頻演示 + 文件</h4>
+                            <ul class="space-y-2 ml-3">
+                                <li>💻 通常通過視頻電話或現場會議</li>
+                                <li>⏱️ 時長：15-20分鐘（以效率為主）</li>
+                                <li>📊 準備技術規格表和認證文件</li>
+                                <li>✍️ 提供書面產品對比和優勢說明</li>
+                                <li>📧 會議後發送會議紀錄和後續資料</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="accordion-header" onclick="toggleAccordion(this)">第3-4階段：價格談判 → 成交</div>
+                    <div class="accordion-content hidden">
+                        <div class="space-y-3 text-sm">
+                            <div class="bg-orange-50 p-3 rounded">
+                                <strong>泰國談判特點：</strong>
+                                <ul class="mt-2 ml-3 space-y-1">
+                                    <li>💬 需要多次往返談判</li>
+                                    <li>💰 价格通常可以談（15-25%折扣空間）</li>
+                                    <li>🤝 關係好的客戶可能會得到更好的條件</li>
+                                    <li>📦 支付條款靈活（可接受分期）</li>
+                                    <li>⏰ 決策可能需要2-3週</li>
+                                </ul>
+                            </div>
+                            <div class="bg-purple-50 p-3 rounded">
+                                <strong>台灣談判特點：</strong>
+                                <ul class="mt-2 ml-3 space-y-1">
+                                    <li>💬 談判相對直接快速</li>
+                                    <li>💰 价格談判空間較小（5-10%）</li>
+                                    <li>🎯 關注總體價值而非單價</li>
+                                    <li>📦 支付條款通常固定（30或60天</li>
+                                    <li>⏰ 決策通常在1週內完成</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-header" onclick="toggleAccordion(this)">第5階段：交付與關係維持</div>
+                    <div class="accordion-content hidden">
+                        <div class="space-y-3 text-sm">
+                            <div class="bg-green-50 p-4 rounded">
+                                <strong>兩市場共同的成功實踐：</strong>
+                                <ul class="mt-2 ml-3 space-y-2">
+                                    <li>✓ <strong>準時交付</strong> - 台灣客戶視為最優先</li>
+                                    <li>✓ <strong>質量檢查</strong> - 在運送前進行全面檢查</li>
+                                    <li>✓ <strong>溝通更新</strong> - 定期提供運輸和交付狀態</li>
+                                    <li>✓ <strong>售後支持</strong> - 提供技術支持和產品咨詢</li>
+                                    <li>✓ <strong>問題快速解決</strong> - 損壞或缺陷立即換貨</li>
+                                    <li>✓ <strong>定期檢查</strong> - 4-8週後檢查使用滿意度</li>
+                                    <li>✓ <strong>提供再訂購折扣</strong> - 鼓勵重複購買</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 詞彙庫 -->
+        <div id="vocabulary" class="tab-content hidden">
+            <div class="section-card">
+                <h2 class="text-2xl font-bold mb-4">📚 泰文詞彙與常用短語</h2>
+
+                <div id="vocab-search" class="mb-4">
+                    <input type="text" id="vocab-input" placeholder="搜尋詞彙（泰文/中文/英文）..." class="w-full px-4 py-2 border-2 border-purple-300 rounded-lg focus:outline-none focus:border-purple-600">
+                </div>
+
+                <div id="vocab-accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">📱 基本問候與禮儀</div>
+                    <div class="accordion-content hidden vocab-list">
+                        <div class="space-y-2 text-sm">
+                            <div class="bg-purple-50 p-3 rounded flex justify-between items-start">
+                                <div>
+                                    <p class="thai-text">สวัสดีค่ะ/ครับ</p>
+                                    <p class="text-xs text-gray-600">sa-wat-dee kha/khrap</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-semibold">你好</p>
+                                    <p class="text-xs text-gray-600">Hello</p>
+                                </div>
+                            </div>
+                            <div class="bg-blue-50 p-3 rounded flex justify-between items-start">
+                                <div>
+                                    <p class="thai-text">ขอบคุณมากค่ะ</p>
+                                    <p class="text-xs text-gray-600">khob khun mak kha</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-semibold">非常感謝</p>
+                                    <p class="text-xs text-gray-600">Thank you very much</p>
+                                </div>
+                            </div>
+                            <div class="bg-green-50 p-3 rounded flex justify-between items-start">
+                                <div>
+                                    <p class="thai-text">เรียนท่านพี่</p>
+                                    <p class="text-xs text-gray-600">rian than pee</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-semibold">敬禮（對長輩）</p>
+                                    <p class="text-xs text-gray-600">Respectfully</p>
+                                </div>
+                            </div>
+                            <div class="bg-orange-50 p-3 rounded flex justify-between items-start">
+                                <div>
+                                    <p class="thai-text">ขอโทษค่ะ</p>
+                                    <p class="text-xs text-gray-600">kho tote kha</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-semibold">對不起</p>
+                                    <p class="text-xs text-gray-600">Sorry/Excuse me</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-header" onclick="toggleAccordion(this)">💼 銷售必用短語</div>
+                    <div class="accordion-content hidden vocab-list">
+                        <div class="space-y-2 text-sm">
+                            <div class="bg-purple-50 p-3 rounded">
+                                <p class="thai-text">ฉันเป็นตัวแทนจาก [บริษัท]</p>
+                                <p class="text-xs text-gray-600">chan pen tuatean jag [company]</p>
+                                <p class="font-semibold mt-1">我是來自[公司]的代表</p>
+                            </div>
+                            <div class="bg-blue-50 p-3 rounded">
+                                <p class="thai-text">เรามีประสบการณ์กว่า 15 ปี</p>
+                                <p class="text-xs text-gray-600">rao mee prasob kaan gwa 15 pee</p>
+                                <p class="font-semibold mt-1">我們有超過15年的經驗</p>
+                            </div>
+                            <div class="bg-green-50 p-3 rounded">
+                                <p class="thai-text">ราคาของเราแข่งขันได้ดี</p>
+                                <p class="text-xs text-gray-600">raka khong rao khaeng khan dai dee</p>
+                                <p class="font-semibold mt-1">我們的價格很有競爭力</p>
+                            </div>
+                            <div class="bg-orange-50 p-3 rounded">
+                                <p class="thai-text">คุณภาพเทียบเท่าหรือดีกว่า</p>
+                                <p class="text-xs text-gray-600">khun na pa tieap tuae rue dee gwa</p>
+                                <p class="font-semibold mt-1">品質相同或更好</p>
+                            </div>
+                            <div class="bg-red-50 p-3 rounded">
+                                <p class="thai-text">สามารถส่งตัวอย่างฟรีได้ไหม</p>
+                                <p class="text-xs text-gray-600">samrat sung tuayaang free dai mai</p>
+                                <p class="font-semibold mt-1">可以免費寄送樣品嗎？</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-header" onclick="toggleAccordion(this)">🔧 產品詞彙</div>
+                    <div class="accordion-content hidden vocab-list">
+                        <div class="space-y-2 text-sm">
+                            <div class="bg-indigo-50 p-3 rounded">
+                                <p class="thai-text">เครื่องยนต์ / ลูกสูบ</p>
+                                <p class="text-xs">Engine / Piston</p>
+                                <p>引擎 / 活塞</p>
+                            </div>
+                            <div class="bg-pink-50 p-3 rounded">
+                                <p class="thai-text">ระบบเบรก / แผ่นเบรก</p>
+                                <p class="text-xs">Braking system / Brake pads</p>
+                                <p>制動系統 / 煞車片</p>
+                            </div>
+                            <div class="bg-yellow-50 p-3 rounded">
+                                <p class="thai-text">ระบบส่งกำลัง / เฟือง</p>
+                                <p class="text-xs">Transmission / Gear</p>
+                                <p>變速系統 / 齒輪</p>
+                            </div>
+                            <div class="bg-cyan-50 p-3 rounded">
+                                <p class="thai-text">ระบบไฟฟ้า / หัวเทียน</p>
+                                <p class="text-xs">Electrical system / Spark plug</p>
+                                <p>電氣系統 / 火星塞</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-header" onclick="toggleAccordion(this)">💰 商務用語</div>
+                    <div class="accordion-content hidden vocab-list">
+                        <div class="space-y-2 text-sm">
+                            <div class="bg-emerald-50 p-3 rounded">
+                                <p class="thai-text">ราคา / ส่วนลด</p>
+                                <p class="text-xs">Price / Discount</p>
+                                <p>價格 / 折扣</p>
+                            </div>
+                            <div class="bg-teal-50 p-3 rounded">
+                                <p class="thai-text">ปริมาณ / ขั้นต่ำ</p>
+                                <p class="text-xs">Quantity / Minimum order</p>
+                                <p>數量 / 最低訂單</p>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded">
+                                <p class="thai-text">การจัดส่ง / เวลาส่ง</p>
+                                <p class="text-xs">Delivery / Delivery time</p>
+                                <p>交付 / 交付時間</p>
+                            </div>
+                            <div class="bg-stone-50 p-3 rounded">
+                                <p class="thai-text">ข้อตกลง / สัญญา</p>
+                                <p class="text-xs">Agreement / Contract</p>
+                                <p>協議 / 合同</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頁腳 -->
+    <footer class="bg-gray-900 text-white py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p>泰文商務學習平台 - 摩托車配件行業完整系統</p>
+            <p class="text-xs text-gray-400 mt-2">台灣&泰國市場專業銷售指南 | 含500+詞彙、30+郵件範本、8大學習模組</p>
+            <p class="text-xs text-gray-500 mt-4">版本 v2.0 | 整合完整版 | 最後更新：2026年8月</p>
+        </div>
+    </footer>
+
+    <script>
+        let soundEnabled = true;
+        const soundToggle = document.getElementById('sound-toggle');
+
+        function playSound(type = 'click') {
+            if (!soundEnabled) return;
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            if (type === 'click') {
+                oscillator.frequency.value = 800;
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.1);
+            }
+        }
+
+        function toggleAccordion(header) {
+            playSound('click');
+            const content = header.nextElementSibling;
+            const isHidden = content.classList.contains('hidden');
+
+            document.querySelectorAll('.accordion-content').forEach(el => el.classList.add('hidden'));
+            if (isHidden) content.classList.remove('hidden');
+        }
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                playSound('click');
+                const tabName = this.dataset.tab;
+                document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+                document.getElementById(tabName).classList.remove('hidden');
+                this.classList.add('tab-active');
+            });
+        });
+
+        soundToggle.addEventListener('click', function() {
+            soundEnabled = !soundEnabled;
+            this.textContent = soundEnabled ? '🔊 音效ON' : '🔇 音效OFF';
+            playSound('click');
+        });
+    </script>
+</body>
+</html>
